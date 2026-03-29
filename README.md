@@ -1,14 +1,9 @@
-# progress-bar
+# progress-bar-cli
 
-Terminal progress bar renderer
+Terminal progress bar generator. Zero-dependency, single-file Python CLI.
 
 ## Usage
 
 ```bash
 python3 progress_bar.py --help
 ```
-
-## Features
-
-- Zero dependencies (Python 3.8+)
-- Single file implementation

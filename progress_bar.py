@@ -1,24 +1,28 @@
-#!/usr/bin/env python3
-"""progress_bar - Progress bar utility."""
-import sys,argparse,json,time
-def bar(current,total,width=40,fill="█",empty="░"):
-    pct=current/total if total else 0
-    filled=int(width*pct)
-    return f"|{fill*filled}{empty*(width-filled)}| {pct*100:.1f}% ({current}/{total})"
+import sys, time, argparse
+
+def bar(current, total, width=40, char="█", empty="░", prefix="", suffix=""):
+    pct = current / total if total else 0
+    filled = int(width * pct)
+    b = char * filled + empty * (width - filled)
+    return f"\r{prefix} |{b}| {pct*100:.1f}% {suffix}"
+
 def main():
-    p=argparse.ArgumentParser(description="Progress bar")
-    p.add_argument("current",type=int);p.add_argument("total",type=int)
-    p.add_argument("--width",type=int,default=40)
-    p.add_argument("--animate",action="store_true")
-    p.add_argument("--json",action="store_true")
-    args=p.parse_args()
-    if args.animate:
-        for i in range(args.total+1):
-            print(f"\r{bar(i,args.total,args.width)}",end="",flush=True)
-            time.sleep(args.current/1000)
+    p = argparse.ArgumentParser(description="Progress bar")
+    p.add_argument("current", type=float, nargs="?")
+    p.add_argument("total", type=float, nargs="?")
+    p.add_argument("-w", "--width", type=int, default=40)
+    p.add_argument("--demo", action="store_true")
+    args = p.parse_args()
+    if args.demo:
+        for i in range(101):
+            sys.stdout.write(bar(i, 100, args.width, suffix=f"{i}/100"))
+            sys.stdout.flush()
+            time.sleep(0.03)
         print()
-    elif args.json:
-        print(json.dumps({"current":args.current,"total":args.total,"percentage":round(args.current/args.total*100,1),"bar":bar(args.current,args.total,args.width)}))
+    elif args.current is not None and args.total is not None:
+        print(bar(args.current, args.total, args.width))
     else:
-        print(bar(args.current,args.total,args.width))
-if __name__=="__main__":main()
+        p.print_help()
+
+if __name__ == "__main__":
+    main()
